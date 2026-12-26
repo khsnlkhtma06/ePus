@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8f5">
+    <meta name="description" content="Dashboard sederhana untuk mencatat dan mengelola data pasien.">
+    <link rel="icon" href="data:,">
+    <title>ePus — Dashboard Pasien</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <a class="brand" href="#" aria-label="ePus Beranda">
+          <span class="brand-mark" aria-hidden="true">e</span>
+          <span>ePus<span class="brand-dot">.</span></span>
+        </a>
+        <div class="nav-label">MENU</div>
+        <a class="nav-link active" href="#dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-link" href="#data-pasien">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20"/></svg>
+          Data pasien
+        </a>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <strong>Catatan</strong>
+          <p>Data disimpan di browser pada perangkat ini.</p>
+        </div>
+        <div class="sidebar-bottom">
+          <span class="online-dot" aria-hidden="true"></span>
+          Mode lokal
+        </div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <div class="breadcrumb">ePus <span>/</span> <strong>Dashboard</strong></div>
+          <div class="topbar-right">
+            <span class="today-label" id="today-label"></span>
+            <div class="avatar" aria-hidden="true">EP</div>
+          </div>
+        </header>
+
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">RINGKASAN KLINIK</p>
+            <h1 id="page-title">Dashboard</h1>
+            <p class="page-subtitle">Kelola informasi pasien dengan mudah dan rapi.</p>
+          </div>
+          <a class="button button-primary heading-button" href="#form-pasien">
+            <span aria-hidden="true">＋</span> Tambah pasien
+          </a>
+        </section>
+
+        <section class="stats-grid" aria-label="Ringkasan data pasien">
+          <article class="stat-card">
+            <div class="stat-icon green-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20"/></svg>
+            </div>
+            <div class="stat-copy"><span>Total pasien</span><strong id="total-patients">0</strong><small>Pasien terdaftar</small></div>
+            <span class="stat-accent green-accent" aria-hidden="true"></span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon orange-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h3M8 17h6"/></svg>
+            </div>
+            <div class="stat-copy"><span>Pasien bulan ini</span><strong id="month-patients">0</strong><small>Pendaftaran bulan berjalan</small></div>
+            <span class="stat-accent orange-accent" aria-hidden="true"></span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon mint-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>
+            </div>
+            <div class="stat-copy"><span>Rata-rata umur</span><strong><span id="average-age">—</span><small class="unit"> th</small></strong><small>Dalam tahun</small></div>
+            <span class="stat-accent mint-accent" aria-hidden="true"></span>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel form-panel" id="form-pasien" aria-labelledby="form-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">FORMULIR</p>
+                <h2 id="form-title">Tambah pasien baru</h2>
+              </div>
+              <span class="form-step">01 <span>/ 01</span></span>
+            </div>
+            <p class="panel-description">Lengkapi informasi pasien di bawah ini.</p>
+            <form id="patient-form">
+              <div class="form-grid">
+                <label class="field field-full">
+                  <span>Nama lengkap <i>*</i></span>
+                  <input name="name" type="text" autocomplete="name" placeholder="Contoh: Siti Rahmawati" maxlength="100" required>
+                </label>
+                <label class="field">
+                  <span>Tanggal lahir <i>*</i></span>
+                  <input name="birthDate" id="birth-date" type="date" required>
+                </label>
+                <label class="field">
+                  <span>Umur</span>
+                  <span class="age-input-wrap">
+                    <input name="age" id="patient-age" type="text" placeholder="Terhitung otomatis" readonly aria-live="polite">
+                    <span>tahun</span>
+                  </span>
+                </label>
+                <label class="field">
+                  <span>Jenis kelamin <i>*</i></span>
+                  <select name="gender" required>
+                    <option value="" disabled selected>Pilih jenis kelamin</option>
+                    <option value="Perempuan">Perempuan</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Nomor telepon</span>
+                  <input name="phone" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="20">
+                </label>
+                <label class="field">
+                  <span>Golongan darah</span>
+                  <select name="bloodType">
+                    <option value="">Pilih golongan darah</option>
+                    <option>A</option><option>B</option><option>AB</option><option>O</option>
+                    <option>Tidak diketahui</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Tanggal kunjungan <i>*</i></span>
+                  <input name="visitDate" id="visit-date" type="date" required>
+                </label>
+                <label class="field field-full">
+                  <span>Alamat</span>
+                  <input name="address" type="text" autocomplete="street-address" placeholder="Alamat tempat tinggal pasien" maxlength="200">
+                </label>
+                <label class="field field-full">
+                  <span>Keluhan</span>
+                  <textarea name="complaint" rows="3" placeholder="Tuliskan keluhan utama pasien..." maxlength="500"></textarea>
+                </label>
+              </div>
+              <div class="form-footer">
+                <p class="required-note"><i>*</i> Wajib diisi</p>
+                <button class="button button-primary save-button" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h12l3.5 3.5v13.5H3.5V3.5z"/><path d="M7.5 3.5v6h9v-6M7.5 20.5v-7h9v7"/></svg>
+                  Simpan pasien
+                </button>
+              </div>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="panel patients-panel" id="data-pasien" aria-labelledby="patients-title">
+            <div class="panel-heading patients-heading">
+              <div>
+                <p class="eyebrow">DATABASE</p>
+                <h2 id="patients-title">Pasien terbaru <span class="count-pill" id="visible-count">0</span></h2>
+              </div>
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                <input id="patient-search" type="search" placeholder="Cari pasien..." aria-label="Cari pasien">
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Nama pasien</th><th>Umur</th><th>Jenis kelamin</th><th>Kunjungan</th><th aria-label="Aksi"></th></tr>
+                </thead>
+                <tbody id="patient-list"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state">
+                <span class="empty-illustration" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><rect x="9" y="7" width="30" height="35" rx="5"/><path d="M18 7.5h12v6H18zM17 23h14M17 29h14M17 35h8"/></svg>
+                </span>
+                <strong id="empty-title">Belum ada data pasien</strong>
+                <p id="empty-description">Pasien yang ditambahkan akan muncul di sini.</p>
+                <a class="text-link" href="#form-pasien">Tambah pasien pertama <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <p class="storage-hint"><span aria-hidden="true">ⓘ</span> Data tersimpan di browser perangkat ini, bukan di server.</p>
+          </section>
+        </section>
+
+        <footer class="page-footer">
+          <span>ePus <span class="brand-dot">·</span> Dashboard pengelolaan pasien</span>
+          <span class="privacy-note">Untuk demo: hindari memasukkan data pasien nyata atau sensitif.</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
